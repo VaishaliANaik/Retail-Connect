@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Shopkeeper Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Register Your Shop</h1>
+        <p class="subtitle">Start selling with RetailConnect</p>
+
+        <form th:action="@{/users/shopkeeper/register}"
+              method="post" enctype="multipart/form-data">
+
+            <h3>Personal Details</h3>
+
+            <label>Full Name</label>
+            <input type="text" name="fullName" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <h3>Shop Details</h3>
+
+            <label>Shop Name</label>
+            <input type="text" name="shopName" required>
+
+            <label>Shop Address</label>
+            <textarea name="shopAddress" required></textarea>
+
+            <label>Shop Image</label>
+            <input type="file" name="shopImage"
+                   accept="image/png,image/jpeg,image/webp" required>
+
+            <input type="hidden" name="role" value="SHOPKEEPER">
+
+            <button type="submit">Register as Shopkeeper</button>
+        </form>
+
+        <p class="bottom-text">
+            Already registered?
+            <a th:href="@{/users/login}">Login</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
