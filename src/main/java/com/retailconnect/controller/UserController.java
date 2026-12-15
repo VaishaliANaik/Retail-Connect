@@ -65,7 +65,7 @@ public class UserController {
 		 switch (user.getRole()) {
 
          case ADMIN:
-             return "redirect:/admin/home";
+             return "redirect:/admin/dashboard";
 
          case SHOPKEEPER:;
         	 

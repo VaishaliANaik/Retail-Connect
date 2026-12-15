@@ -20,22 +20,24 @@ import com.retailconnect.enums.VerificationStatus;
 import com.retailconnect.repository.ShopKeeperRepository;
 import com.retailconnect.repository.UserRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Service  //declares a spring bean - B.L @Component)
 @Transactional(readOnly = true) // Beigin the Transaction Automatic As we did not given In UserDaoImpl
-
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-     public UserRepository userDao;
-     public ShopKeeperRepository shopKeeperDao;
+     public final UserRepository userRepository;
+     public  final ShopKeeperRepository shopKeeperRepository;
 	
-     public UserServiceImpl(UserRepository userDao,ShopKeeperRepository shopKeeperDao ) {
-         this.userDao = userDao;
-         this.shopKeeperDao = shopKeeperDao;
-     }
+//     public UserServiceImpl(UserRepository userDao,ShopKeeperRepository shopKeeperDao ) {
+//         this.userRepository = userDao;
+//         this.shopKeeperRepository = shopKeeperDao;
+//     }
 		
      @Override
  	public Optional<LoginDetails> getUsersByEmail(String email) {
  		
- 		return userDao.findByEmail(email);
+ 		return userRepository.findByEmail(email);
      }     
      
      
@@ -56,20 +58,20 @@ public class UserServiceImpl implements UserService {
  		user.setPassword(password);
  		user.setPhone(phone);
  		user.setRole(role);
- 		user.setIsactive(true);
+ 		user.setActive(true);
     	 
     	 
-    	 userDao.save(user);
+    	 userRepository.save(user);
      }
      
      
      @Override
      @Transactional()
      public void saveShopKeeperUser(LoginDetails user, LoginDetailsShopkeer shop) {  	 
-    	 LoginDetails savedUser = userDao.save(user);
+    	 LoginDetails savedUser = userRepository.save(user);
 
     	 shop.setUser(savedUser);
-    	 shopKeeperDao.save(shop);
+    	 shopKeeperRepository.save(shop);
   	 
      }
 
@@ -91,9 +93,9 @@ public class UserServiceImpl implements UserService {
 	        user.setPhone(phone);
 	        user.setPassword(password);
 	        user.setRole(role);
-	        user.setIsactive(true);
+	        user.setActive(true);
 	       
-	        LoginDetails savedUser = 	 userDao.save(user);
+	        LoginDetails savedUser = 	 userRepository.save(user);
 		 
 	        String uploadDir = "uploads/";
 
@@ -120,6 +122,6 @@ public class UserServiceImpl implements UserService {
 	        
 	        shop.setShopImageUrl("/uploads/"+ fileName);
 		 
-	        shopKeeperDao.save(shop);	
+	        shopKeeperRepository.save(shop);	
 	 }
 }

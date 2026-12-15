@@ -11,15 +11,16 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class HomePageController {
 
-    @GetMapping("/admin/home")
-    public String adminHome(HttpSession session,Model model) {
-    	LoginDetails user = (LoginDetails) session.getAttribute("loggedInUser");
-    	if (user == null) {
-            return "redirect:/login";
-        }
-        model.addAttribute("username", user.getFullName());
-        return "admin/dashboard";
-    }
+//    @GetMapping("/admin/dashboard")
+//    public String adminHome(HttpSession session,Model model) {
+//    	LoginDetails user = (LoginDetails) session.getAttribute("loggedInUser");
+//    	if (user == null) {
+//            return "redirect:/login";
+//        }
+//        model.addAttribute("username", user.getFullName());
+//        return "admin/dashboard";
+//    }
+    
 
     @GetMapping("/shopkeeper/home")
     public String shopkeeperHome(HttpSession session,Model model) {

@@ -9,6 +9,7 @@ import com.retailconnect.entity.LoginDetails;
 
 public interface UserRepository extends JpaRepository<LoginDetails,Long>{
 
-	Optional<LoginDetails> findByEmail(String email);
-		
+	Optional<LoginDetails> findByEmail(String email);		
+   
+
 }
