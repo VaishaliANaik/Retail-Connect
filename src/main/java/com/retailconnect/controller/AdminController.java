@@ -6,10 +6,15 @@ import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.retailconnect.dto.AdminDashboardDTO;
 import com.retailconnect.dto.AdminUserDTO;
+import com.retailconnect.entity.LoginDetails;
 import com.retailconnect.service.AdminService;
 
 import lombok.RequiredArgsConstructor;
@@ -35,7 +40,7 @@ public class AdminController {
         return "admin/dashboard";
     }
 
-    // Display all registered users
+//     Display all registered users
     @GetMapping("/users")
     public String getUsers(Model model) {
 
@@ -45,5 +50,76 @@ public class AdminController {
 
         return "admin/users";
     }
+    
+    
+    @PostMapping("/users/deactivate/{id}")
+    public String deactive(@PathVariable Long id) {
+
+    	adminService.deactivateUser(id);
+
+        return "redirect:/admin/users";
+    }
+
+    
+    @PostMapping("/users/activate/{id}")
+    public String activate(@PathVariable Long id) {
+
+    	adminService.activateUser(id);
+
+        return "redirect:/admin/users";
+    }
+    
+    
+    @GetMapping("/users/active")
+    public String getActiveUsers(Model model) {
+
+        List<AdminUserDTO> users = adminService.getAllActiveUsers();
+
+        model.addAttribute("users", users);
+
+        return "admin/active-users";
+    }
+    
+    @GetMapping("/users/inactive")
+    public String getDeactiveUsers(Model model) {
+
+        List<AdminUserDTO> users = adminService.getAllIactiveUsers();
+
+        model.addAttribute("users", users);
+
+        return "admin/inactive-users";
+    }
+     
+    
+    @GetMapping("/create")
+    public String createAdminForm(Model model) {
+
+        model.addAttribute("adminDTO", new LoginDetails());
+
+        return "admin/create-admin";
+    }
+    
+    
+    @PostMapping("/create")
+    public String createAdmin(
+    		@RequestParam String fullName,
+	        @RequestParam String email,
+	        @RequestParam String phone,
+	        @RequestParam String password,
+	        RedirectAttributes redirectAttributes) {
+
+    	adminService.registerCustomer(
+              fullName, email, phone, password
+           );
+    			
+    			redirectAttributes.addFlashAttribute(
+    			        "successMessage", "Registration successful! Please login."
+    			    );
+
+        return "redirect:/admin/dashboard";
+    }
+    
+    
+
 
 }

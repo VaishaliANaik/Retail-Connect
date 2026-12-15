@@ -1,6 +1,7 @@
 
 package com.retailconnect.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -13,7 +14,12 @@ import com.retailconnect.enums.Role;
 public interface UserRepository extends JpaRepository<LoginDetails, Long> {
 
     Optional<LoginDetails> findByEmail(String email);
-
+    
+    List<LoginDetails> findByIsActiveTrue();
+    
+    List<LoginDetails> findByIsActiveFalse();
+    
+    
     // Count total customers
     @Query("SELECT COUNT(u) FROM LoginDetails u WHERE u.role = :role")
     long countUsersByRole(@Param("role") Role role);

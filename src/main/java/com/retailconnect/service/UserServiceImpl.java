@@ -93,7 +93,7 @@ public class UserServiceImpl implements UserService {
 	        user.setPhone(phone);
 	        user.setPassword(password);
 	        user.setRole(role);
-	        user.setActive(true);
+	        user.setActive(false);
 	       
 	        LoginDetails savedUser = 	 userRepository.save(user);
 		 

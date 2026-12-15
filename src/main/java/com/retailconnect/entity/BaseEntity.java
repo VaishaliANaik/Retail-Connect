@@ -30,6 +30,5 @@ public abstract class BaseEntity {
 	
 	@Column(name="last_updated")
 	@UpdateTimestamp
-	private LocalDateTime lastUpdated;
-	
+	private LocalDateTime lastUpdated;	
 }

@@ -48,6 +48,7 @@ public class LoginDetails extends BaseEntity {
 	@Enumerated(EnumType.STRING)
 	private Role role;
 	
+	@Column(name = "is_active", nullable = false)
 	private boolean isActive = true;//for soft delete operation
 
 	@OneToOne(mappedBy = "user", fetch = FetchType.LAZY)

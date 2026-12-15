@@ -6,13 +6,14 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.retailconnect.dto.AdminUserDTO;
 import com.retailconnect.dto.AdminDashboardDTO;
+import com.retailconnect.dto.AdminUserDTO;
 import com.retailconnect.entity.LoginDetails;
 import com.retailconnect.enums.Role;
 import com.retailconnect.enums.VerificationStatus;
-import com.retailconnect.repository.UserRepository;
+import com.retailconnect.exception.ResourceNotFoundException;
 import com.retailconnect.repository.ShopKeeperRepository;
+import com.retailconnect.repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -30,14 +31,16 @@ public class AdminServiceImpl implements AdminService {
 
         return userRepository.findAll()
                 .stream()
-                .map(user -> new AdminUserDTO(
+                .map(user ->                             
+                new AdminUserDTO(
                         user.getId(),
                         user.getFullName(),
                         user.getEmail(),
                         user.getPhone(),
                         user.getRole(),
                         user.isActive()
-                ))
+                             )
+                )
                 .toList();
     }
 
@@ -65,4 +68,94 @@ public class AdminServiceImpl implements AdminService {
                 pendingShopkeepers
         );
     }
+
+	@Override
+    @Transactional
+	public void deactivateUser(Long id) {		
+		LoginDetails user = userRepository.findById(id)
+	            .orElseThrow(() ->
+	                new ResourceNotFoundException(
+	                    "User not found with id: " + id
+	                )
+	            );
+	    user.setActive(false);
+	    userRepository.save(user);		
+	}
+	
+	
+	@Override
+    @Transactional
+	public void activateUser(Long id) {		
+		LoginDetails user = userRepository.findById(id)
+	            .orElseThrow(() ->
+	                new ResourceNotFoundException(
+	                    "User not found with id: " + id
+	                )
+	            );
+	    user.setActive(true);
+	    userRepository.save(user);		
+	}
+
+	@Override
+	public List<AdminUserDTO> getAllActiveUsers() {
+		
+		return userRepository.findByIsActiveTrue()
+                .stream()
+                .map(user ->                              
+                new AdminUserDTO(
+                        user.getId(),
+                        user.getFullName(),
+                        user.getEmail(),
+                        user.getPhone(),
+                        user.getRole(),
+                        user.isActive()
+                             )
+                )
+                .toList();
+	}
+	
+	
+	@Override
+	public List<AdminUserDTO> getAllIactiveUsers() {
+		
+		return userRepository.findByIsActiveFalse()
+                .stream()
+                .map(user ->                              
+                new AdminUserDTO(
+                        user.getId(),
+                        user.getFullName(),
+                        user.getEmail(),
+                        user.getPhone(),
+                        user.getRole(),
+                        user.isActive()
+                             )
+                )
+                .toList();
+	}     
+	
+	
+	
+	 @Override
+     @Transactional()
+     public void registerCustomer(
+    		 String fullName,
+             String email,
+             String phone,
+             String password
+             ){ 
+    	 
+    	 LoginDetails user = new LoginDetails();
+ 		
+ 		user.setFullName(fullName);
+ 		user.setEmail(email);
+ 		user.setPassword(password);
+ 		user.setPhone(phone);
+ 		user.setRole(Role.ADMIN);
+ 		user.setActive(true);
+    	 
+    	 
+    	 userRepository.save(user);
+     }
+	
+       
 }
