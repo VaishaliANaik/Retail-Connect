@@ -18,7 +18,7 @@ public class HomePageController {
             return "redirect:/login";
         }
         model.addAttribute("username", user.getFullName());
-        return "admin/admin-home";
+        return "admin/dashboard";
     }
 
     @GetMapping("/shopkeeper/home")

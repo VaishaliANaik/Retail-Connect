@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | My Dukan Connect</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="brand">My Dukan <span>Connect</span></div>
+
+        <nav>
+            <a class="nav-link active" th:href="@{/admin/dashboard}">Dashboard</a>
+            <a class="nav-link" th:href="@{/admin/users}">All Users</a>
+            <a class="nav-link" th:href="@{/admin/shopkeepers/pending}">Pending Shopkeepers</a>
+            <a class="nav-link" th:href="@{/admin/users/active}">Active Users</a>
+            <a class="nav-link" th:href="@{/admin/users/inactive}">Inactive Users</a>
+        </nav>
+
+        <a class="nav-link logout" th:href="@{/logout}">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Welcome to My Dukan Connect administration.</p>
+            </div>
+            <div class="admin-profile">Administrator</div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Users</p>
+                <h2 th:text="${totalUsers}">0</h2>
+            </div>
+
+            <div class="stat-card green">
+                <p>Active Users</p>
+                <h2 th:text="${activeUsers}">0</h2>
+            </div>
+
+            <div class="stat-card red">
+                <p>Inactive Users</p>
+                <h2 th:text="${inactiveUsers}">0</h2>
+            </div>
+
+            <div class="stat-card orange">
+                <p>Pending Shopkeepers</p>
+                <h2 th:text="${pendingShopkeepers}">0</h2>
+            </div>
+
+        </section>
+
+        <section class="content-card">
+            <div class="section-heading">
+                <h3>Quick Management</h3>
+            </div>
+
+            <div class="quick-links">
+                <a th:href="@{/admin/users}" class="action-card">
+                    <h3>Manage Users</h3>
+                    <p>View and manage all registered users.</p>
+                </a>
+
+                <a th:href="@{/admin/shopkeepers/pending}" class="action-card">
+                    <h3>Verify Shopkeepers</h3>
+                    <p>Review pending shopkeeper registrations.</p>
+                </a>
+
+                <a th:href="@{/admin/users/active}" class="action-card">
+                    <h3>Active Accounts</h3>
+                    <p>View currently active accounts.</p>
+                </a>
+
+                <a th:href="@{/admin/users/inactive}" class="action-card">
+                    <h3>Inactive Accounts</h3>
+                    <p>Review deactivated accounts.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
