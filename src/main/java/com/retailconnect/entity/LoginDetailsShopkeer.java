@@ -19,28 +19,25 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.Setter;
-import lombok.ToString;
 
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
-@ToString()
 @Table(name = "shopkeeper_verification")
 public class LoginDetailsShopkeer {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-
-	private String shopName;
-	
-	private String shopImageUrl;
+    private String shopName;
+    
     
     private String shopAddress;
-	@NonNull
+    
+    @NonNull
 	@Enumerated(EnumType.STRING)
 	private VerificationStatus status = VerificationStatus.PENDING;;
 
@@ -52,5 +49,9 @@ public class LoginDetailsShopkeer {
 	private LoginDetails user;
 	
 	 private String remarks;
+	 
+    private String shopImageUrl;
 
+
+    private String verificationMessage;
 }

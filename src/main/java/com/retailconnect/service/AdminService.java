@@ -9,14 +9,12 @@ import com.retailconnect.entity.LoginDetailsShopkeer;
 
 public interface AdminService {
 
-    // Retrieve all registered users
     List<AdminUserDTO> getAllUsers();
-    
+
     List<AdminUserDTO> getAllActiveUsers();
-    
+
     List<AdminUserDTO> getAllIactiveUsers();
 
-    // Retrieve dashboard statistics
     AdminDashboardDTO getDashboardData();
 
     public void deactivateUser(Long id);
@@ -33,4 +31,17 @@ public interface AdminService {
    public LoginDetailsShopkeer getShopKeeperDetail(Long id);
     
     
-   }
+// Shopkeeper management
+   List<LoginDetailsShopkeer> getPendingShopkeepers();
+
+   List<LoginDetailsShopkeer> getAllShopkeepers();
+
+   LoginDetailsShopkeer getShopkeeperById(Long id);
+
+   void approveShopkeeper(Long id);
+
+   void rejectShopkeeper(Long id, String verificationMessage);
+  
+}
+
+    

@@ -1,5 +1,6 @@
-
 package com.retailconnect.repository;
+
+import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -11,9 +12,10 @@ import com.retailconnect.enums.VerificationStatus;
 public interface ShopKeeperRepository
         extends JpaRepository<LoginDetailsShopkeer, Long> {
 
-    // Count shopkeepers waiting for approval
     @Query("SELECT COUNT(s) FROM LoginDetailsShopkeer s WHERE s.status = :status")
     long countShopkeepersByStatus(
-            @Param("status") VerificationStatus status);
+            @Param("status") VerificationStatus status
+    );
 
+    List<LoginDetailsShopkeer> findByStatus(VerificationStatus status);
 }

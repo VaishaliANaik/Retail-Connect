@@ -1,4 +1,3 @@
-
 package com.retailconnect.controller;
 
 import java.util.List;
@@ -27,21 +26,23 @@ public class AdminController {
 
     private final AdminService adminService;
 
-    // Display Admin Dashboard
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
 
-        AdminDashboardDTO dashboard = adminService.getDashboardData();
+        AdminDashboardDTO dashboard =
+                adminService.getDashboardData();
 
         model.addAttribute("totalUsers", dashboard.getTotalUsers());
         model.addAttribute("activeUsers", dashboard.getActiveUsers());
         model.addAttribute("inactiveUsers", dashboard.getInactiveUsers());
-        model.addAttribute("pendingShopkeepers", dashboard.getPendingShopkeepers());
+        model.addAttribute(
+                "pendingShopkeepers",
+                dashboard.getPendingShopkeepers()
+        );
 
         return "admin/dashboard";
     }
 
-//     Display all registered users
     @GetMapping("/users")
     public String getUsers(Model model) {
 
@@ -51,70 +52,73 @@ public class AdminController {
 
         return "admin/users";
     }
-    
-    
-    @PostMapping("/users/deactivate/{id}")
-    public String deactive(@PathVariable Long id) {
 
-    	adminService.deactivateUser(id);
+    @PostMapping("/users/deactivate/{id}")
+    public String deactivate(@PathVariable Long id) {
+
+        adminService.deactivateUser(id);
 
         return "redirect:/admin/users";
     }
 
-    
     @PostMapping("/users/activate/{id}")
     public String activate(@PathVariable Long id) {
 
-    	adminService.activateUser(id);
+        adminService.activateUser(id);
 
         return "redirect:/admin/users";
     }
-    
-    
+
     @GetMapping("/users/active")
     public String getActiveUsers(Model model) {
 
-        List<AdminUserDTO> users = adminService.getAllActiveUsers();
+        List<AdminUserDTO> users =
+                adminService.getAllActiveUsers();
 
         model.addAttribute("users", users);
 
         return "admin/active-users";
     }
-    
-    @GetMapping("/users/inactive")
-    public String getDeactiveUsers(Model model) {
 
-        List<AdminUserDTO> users = adminService.getAllIactiveUsers();
+    @GetMapping("/users/inactive")
+    public String getInactiveUsers(Model model) {
+
+        List<AdminUserDTO> users =
+                adminService.getAllIactiveUsers();
 
         model.addAttribute("users", users);
 
         return "admin/inactive-users";
     }
-     
-    
+
     @GetMapping("/create")
     public String createAdminForm(Model model) {
 
         model.addAttribute("adminDTO", new LoginDetails());
 
         return "admin/create-admin";
-    }    
-    
+    }
+
     @PostMapping("/create")
     public String createAdmin(
-    		@RequestParam String fullName,
-	        @RequestParam String email,
-	        @RequestParam String phone,
-	        @RequestParam String password,
-	        RedirectAttributes redirectAttributes) {
+            @RequestParam String fullName,
+            @RequestParam String email,
+            @RequestParam String phone,
+            @RequestParam String password,
+            RedirectAttributes redirectAttributes
+    ) {
 
-    	adminService.registerAdmin(
-              fullName, email, phone, password
-           );
-    			
-    			redirectAttributes.addFlashAttribute(
-    			        "successMessage", "Registration successful! Please login."
-    			    );
+        adminService.registerAdmin(
+                fullName,
+                email,
+                phone,
+                password
+        );
+
+        redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Registration successful! Please login."
+        );
 
         return "redirect:/admin/dashboard";
     }
@@ -129,5 +133,62 @@ public class AdminController {
         return "admin/shopkeeper-details";
     }
 
+    // View pending shopkeepers
+    @GetMapping("/shopkeepers/pending")
+    public String getPendingShopkeepers(Model model) {
 
+        List<LoginDetailsShopkeer> shopkeepers =
+                adminService.getPendingShopkeepers();
+
+        model.addAttribute("pendingShopkeepers", shopkeepers);
+
+        return "admin/pending-shopkeepers";
+    }
+
+    // View all shopkeepers
+    @GetMapping("/shopkeepers")
+    public String getAllShopkeepers(Model model) {
+
+        List<LoginDetailsShopkeer> shopkeepers =
+                adminService.getAllShopkeepers();
+
+        model.addAttribute("shopkeepers", shopkeepers);
+
+        return "admin/all-shopkeepers";
+    }
+
+    // Approve shopkeeper
+    @PostMapping("/shopkeepers/approve/{id}")
+    public String approveShopkeeper(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes
+    ) {
+
+        adminService.approveShopkeeper(id);
+
+        redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Shopkeeper approved successfully."
+        );
+
+        return "redirect:/admin/shopkeepers/" + id;
+    }
+
+    // Reject shopkeeper
+    @PostMapping("/shopkeepers/reject/{id}")
+    public String rejectShopkeeper(
+            @PathVariable Long id,
+            @RequestParam String verificationMessage,
+            RedirectAttributes redirectAttributes
+    ) {
+
+        adminService.rejectShopkeeper(id, verificationMessage);
+
+        redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Shopkeeper rejected successfully."
+        );
+
+        return "redirect:/admin/shopkeepers/" + id;
+    }
 }
