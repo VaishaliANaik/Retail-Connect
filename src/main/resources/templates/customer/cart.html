@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RetailConnect | Shopping Cart</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/customer.css}">
+</head>
+
+<body>
+
+    <nav class="retail-navbar">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap">
+
+            <a class="brand-name" th:href="@{/customer/dashboard}">
+                RetailConnect
+            </a>
+
+            <div>
+                <a class="nav-link-custom" th:href="@{/customer/products}">
+                    Continue Shopping
+                </a>
+                <a class="nav-link-custom" th:href="@{/customer/orders/my-orders(customerId=1)}">
+                    My Orders
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <h2 class="mb-4">My Shopping Cart</h2>
+
+        <div class="alert alert-danger"
+             th:if="${errorMessage}"
+             th:text="${errorMessage}">
+        </div>
+
+        <div id="cartItems"></div>
+
+        <form id="checkoutForm"
+              th:action="@{/customer/orders/checkout(customerId=1)}"
+              method="post"
+              class="card p-4 mt-4">
+
+            <div class="d-flex justify-content-between align-items-center">
+                <h4>Total Amount</h4>
+                <h4 class="product-price mb-0" id="cartTotal">₹0.00</h4>
+            </div>
+
+            <div class="mt-4">
+                <label for="deliveryAddress" class="form-label">
+                    Delivery Address
+                </label>
+
+                <textarea id="deliveryAddress"
+                          name="deliveryAddress"
+                          class="form-control"
+                          rows="3"
+                          maxlength="255"
+                          required
+                          placeholder="Enter your complete delivery address"></textarea>
+            </div>
+
+            <!-- cart.js inserts items[0].productId and items[0].quantity here -->
+            <div id="checkoutItems"></div>
+
+            <button id="checkoutButton"
+                    class="btn btn-primary mt-3"
+                    type="submit">
+                Proceed to Checkout
+            </button>
+
+            <p class="text-muted small mt-2 mb-0">
+                Your order will be saved after successful checkout.
+            </p>
+
+        </form>
+
+    </main>
+
+    <script th:src="@{/js/cart.js}"></script>
+
+</body>
+</html>

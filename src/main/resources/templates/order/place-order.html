@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RetailConnect | Place Order</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/customer.css}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold"
+               th:href="@{/customer/dashboard}">
+                RetailConnect
+            </a>
+
+            <a class="btn btn-outline-light"
+               th:href="@{/customer/products}">
+                Back to Products
+            </a>
+
+        </div>
+    </nav>
+
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-7 col-lg-6">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-body p-4">
+
+                        <h2 class="text-center mb-4">
+                            Place Your Order
+                        </h2>
+
+                        <!-- Error Message -->
+                        <div class="alert alert-danger"
+                             th:if="${errorMessage}"
+                             th:text="${errorMessage}">
+                        </div>
+
+                        <!-- Order Form -->
+                        <form th:action="@{/customer/orders/place(customerId=1)}"
+                              th:object="${orderDTO}"
+                              method="post">
+
+                            <!-- Product ID -->
+                            <input type="hidden"
+                                   th:field="*{productId}">
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Product ID
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:value="${orderDTO.productId}"
+                                       readonly>
+
+                            </div>
+
+                            <!-- Quantity -->
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Quantity
+                                </label>
+
+                                <input type="number"
+                                       class="form-control"
+                                       th:field="*{quantity}"
+                                       min="1"
+                                       placeholder="Enter quantity">
+
+                                <div class="text-danger"
+                                     th:if="${#fields.hasErrors('quantity')}"
+                                     th:errors="*{quantity}">
+                                </div>
+
+                            </div>
+
+                            <!-- Delivery Address -->
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Delivery Address
+                                </label>
+
+                                <textarea class="form-control"
+                                          th:field="*{deliveryAddress}"
+                                          rows="4"
+                                          placeholder="Enter your complete delivery address">
+                                </textarea>
+
+                                <div class="text-danger"
+                                     th:if="${#fields.hasErrors('deliveryAddress')}"
+                                     th:errors="*{deliveryAddress}">
+                                </div>
+
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit"
+                                    class="btn btn-primary w-100">
+                                Place Order
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

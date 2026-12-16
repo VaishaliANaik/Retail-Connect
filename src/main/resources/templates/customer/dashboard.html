@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RetailConnect | Customer Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/customer.css}">
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    
+<nav class="retail-navbar">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap">
+
+        <a class="brand-name" th:href="@{/customer/dashboard}">
+            RetailConnect
+        </a>
+
+        <div>
+            <a class="nav-link-custom" th:href="@{/customer/dashboard}">Home</a>
+
+            <a class="nav-link-custom" th:href="@{/customer/shops}">Shops</a>
+
+            <a class="nav-link-custom" th:href="@{/customer/products}">Products</a>
+
+            <a class="cart-link" th:href="@{/customer/cart}">
+                <i class="bi bi-cart3"></i> Cart
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <div class="container">
+
+            <h1>Welcome to RetailConnect!</h1>
+
+            <p>
+                Discover local shops, explore products
+                and enjoy convenient shopping.
+            </p>
+
+            <a th:href="@{/customer/shops}"
+               class="btn btn-primary btn-lg">
+                Explore Shops
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- Dashboard Cards -->
+    <section class="container dashboard-section">
+
+        <h2 class="text-center mb-4">Your Shopping Dashboard</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card dashboard-card h-100">
+                    <div class="card-body text-center">
+
+                        <h3>Browse Shops</h3>
+
+                        <p>
+                            Discover local shops available
+                            on RetailConnect.
+                        </p>
+
+                        <a th:href="@{/customer/shops}"
+                           class="btn btn-primary">
+                            View Shops
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="card dashboard-card h-100">
+                    <div class="card-body text-center">
+
+                        <h3>Explore Products</h3>
+
+                        <p>
+                            Find products from your
+                            favourite local shops.
+                        </p>
+
+                        <a th:href="@{/customer/products}"
+                           class="btn btn-primary">
+                            View Products
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="card dashboard-card h-100">
+                    <div class="card-body text-center">
+
+                        <h3>My Orders</h3>
+
+                        <p>
+                            Check your order history
+                            and track order status.
+                        </p>
+
+                        <a th:href="@{/customer/orders/my-orders(customerId=1)}"
+							class="btn btn-primary">
+							View Orders
+						</a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+
+        <p class="mb-0">
+            © 2026 RetailConnect. All Rights Reserved.
+        </p>
+
+    </footer>
+	<script th:src="@{/js/cart.js}"></script>
+</body>
+</html>
