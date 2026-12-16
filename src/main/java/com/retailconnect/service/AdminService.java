@@ -1,3 +1,4 @@
+
 package com.retailconnect.service;
 
 import java.util.List;
@@ -16,22 +17,12 @@ public interface AdminService {
 
     AdminDashboardDTO getDashboardData();
 
-<<<<<<< HEAD
-    public void deactivateUser(Long id);
-    
-    public void activateUser(Long id);
-    
-    
-    public void registerAdmin(
-			String fullName,
-=======
     void deactivateUser(Long id);
 
     void activateUser(Long id);
 
-    void registerCustomer(
+    void registerAdmin(
             String fullName,
->>>>>>> 601a3ea (Complete shopkeeper management functionality)
             String email,
             String phone,
             String password
