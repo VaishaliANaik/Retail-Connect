@@ -12,18 +12,26 @@
           rel="stylesheet">
 
     <link rel="stylesheet" th:href="@{/css/customer.css}">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
 
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-
-            <a class="navbar-brand fw-bold"
-               th:href="@{/customer/dashboard}">
-                RetailConnect
-            </a>
-
+    <nav class="retail-navbar">
+        <div class="container d-flex align-items-center justify-content-between flex-wrap">
+            <a class="brand-name" th:href="@{/customer/dashboard}">RetailConnect</a>
+            <div>
+                <a class="nav-link-custom" th:href="@{/customer/dashboard}">Home</a>
+                <a class="nav-link-custom" th:href="@{/customer/shops}">Shops</a>
+                <a class="nav-link-custom" th:href="@{/customer/products}">Products</a>
+                <a class="cart-link" th:href="@{/customer/cart}">
+                    <i class="bi bi-cart3"></i> Cart
+                    <span class="cart-count">0</span>
+                </a>
+                <a class="nav-link-custom"
+                   th:href="@{/customer/orders/my-orders(customerId=1)}">My Orders</a>
+            </div>
         </div>
     </nav>
 
@@ -91,5 +99,5 @@
 
     </div>
 
-</body>
+    <script th:src="@{/js/cart.js}"></script>\n</body>
 </html>

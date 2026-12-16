@@ -37,6 +37,10 @@
                 <i class="bi bi-cart3"></i> Cart
                 <span class="cart-count">0</span>
             </a>
+
+            <a class="nav-link-custom" th:href="@{/customer/orders/my-orders(customerId=1)}">
+                My Orders
+            </a>
         </div>
 
     </div>
@@ -70,7 +74,7 @@
 
         <div class="row g-4">
 
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="card dashboard-card h-100">
                     <div class="card-body text-center">
 
@@ -91,7 +95,7 @@
             </div>
 
 
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="card dashboard-card h-100">
                     <div class="card-body text-center">
 
@@ -111,26 +115,6 @@
                 </div>
             </div>
 
-
-            <div class="col-md-4">
-                <div class="card dashboard-card h-100">
-                    <div class="card-body text-center">
-
-                        <h3>My Orders</h3>
-
-                        <p>
-                            Check your order history
-                            and track order status.
-                        </p>
-
-                        <a th:href="@{/customer/orders/my-orders(customerId=1)}"
-							class="btn btn-primary">
-							View Orders
-						</a>
-
-                    </div>
-                </div>
-            </div>
 
         </div>
 
