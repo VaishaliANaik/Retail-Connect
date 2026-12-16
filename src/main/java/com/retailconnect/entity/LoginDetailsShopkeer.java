@@ -14,43 +14,37 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.NonNull;
 import lombok.Setter;
-import lombok.ToString;
 
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
-@ToString()
 @Table(name = "shopkeeper_verification")
 public class LoginDetailsShopkeer {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
+    private String shopName;
 
-	private String shopName;
-	
-	private String shopImageUrl;
+    private String shopImageUrl;
 
-	@NonNull
-	@Enumerated(EnumType.STRING)
-	private VerificationStatus status = VerificationStatus.PENDING;;
+    @Enumerated(EnumType.STRING)
+    private VerificationStatus status = VerificationStatus.PENDING;
 
-	private LocalDateTime verifiedAt;
-	
-	@OneToOne
-	@JoinColumn(name = "user_id", unique = true)
-	@MapsId
-	private LoginDetails user;
-	
+    private LocalDateTime verifiedAt;
 
-//	    private String remarks;
+    private String verificationMessage;
 
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true)
+    @MapsId
+    private LoginDetails user;
 }
