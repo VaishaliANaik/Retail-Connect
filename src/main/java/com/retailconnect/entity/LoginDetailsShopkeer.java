@@ -38,7 +38,8 @@ public class LoginDetailsShopkeer {
 	private String shopName;
 	
 	private String shopImageUrl;
-
+    
+    private String shopAddress;
 	@NonNull
 	@Enumerated(EnumType.STRING)
 	private VerificationStatus status = VerificationStatus.PENDING;;
@@ -50,7 +51,6 @@ public class LoginDetailsShopkeer {
 	@MapsId
 	private LoginDetails user;
 	
-
-//	    private String remarks;
+	 private String remarks;
 
 }

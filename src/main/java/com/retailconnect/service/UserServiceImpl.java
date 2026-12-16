@@ -58,6 +58,7 @@ public class UserServiceImpl implements UserService {
              throw new RuntimeException("Your account is inactive");
          }
 
+
          return user;
      }
      
@@ -111,6 +112,7 @@ public class UserServiceImpl implements UserService {
 			 String password, 
 			 Role role,
 			 String shopName,
+			 String shopAddress,
 		   	MultipartFile shopImage) throws IOException {
 		
 		 if(userRepository.findByEmail(email).isPresent()) {

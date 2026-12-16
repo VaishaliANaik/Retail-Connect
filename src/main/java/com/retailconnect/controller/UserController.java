@@ -112,7 +112,7 @@ public class UserController {
 			    @RequestParam String fullName,
 		        @RequestParam String email,
 		        @RequestParam String phone,
-		        @RequestParam String password, 
+		        @RequestParam String password,
 		        @RequestParam Role role,
 		        RedirectAttributes redirectAttributes
 	        ){			
@@ -150,13 +150,14 @@ public class UserController {
 		        @RequestParam String phone,
 		        @RequestParam String password, 
 		        @RequestParam String shopName,
+		        @RequestParam String shopAddress,
 		        @RequestParam("shopImage") MultipartFile shopImage,
 		        @RequestParam Role role,
 		        RedirectAttributes redirectAttributes
 	        ) throws IOException {
 		
 		userService.registerShopkeeper(
-                fullName, email, phone, password, role, shopName, shopImage
+                fullName, email, phone, password, role, shopName,shopAddress, shopImage
         ) ;
 		
 		redirectAttributes.addFlashAttribute(

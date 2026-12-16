@@ -36,6 +36,7 @@ public interface UserService {
             String password,
             Role role,
             String shopName,
+            String shopAddress,
             MultipartFile shopImage
 			) throws IOException;
 	

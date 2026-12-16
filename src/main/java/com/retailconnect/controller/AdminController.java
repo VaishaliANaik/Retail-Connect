@@ -15,6 +15,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.retailconnect.dto.AdminDashboardDTO;
 import com.retailconnect.dto.AdminUserDTO;
 import com.retailconnect.entity.LoginDetails;
+import com.retailconnect.entity.LoginDetailsShopkeer;
 import com.retailconnect.service.AdminService;
 
 import lombok.RequiredArgsConstructor;
@@ -119,6 +120,14 @@ public class AdminController {
     }
     
     
+    @GetMapping("/shopkeepers/{id}")
+    public String viewShopKeeeper(@PathVariable Long id,Model model) {
+        
+    	LoginDetailsShopkeer user = adminService.getShopKeeperDetail(id);  	
+        model.addAttribute("shopkeeper", user);
+
+        return "admin/shopkeeper-details";
+    }
 
 
 }

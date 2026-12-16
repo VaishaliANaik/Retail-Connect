@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.retailconnect.dto.AdminDashboardDTO;
 import com.retailconnect.dto.AdminUserDTO;
 import com.retailconnect.entity.LoginDetails;
+import com.retailconnect.entity.LoginDetailsShopkeer;
 import com.retailconnect.enums.Role;
 import com.retailconnect.enums.VerificationStatus;
 import com.retailconnect.exception.DuplicateResourceException;
@@ -162,6 +163,15 @@ public class AdminServiceImpl implements AdminService {
     	 
     	 userRepository.save(user);
      }
-	
+
+	 @Override
+	 public LoginDetailsShopkeer getShopKeeperDetail(Long id) {
+		 LoginDetailsShopkeer shopkeeper =
+				 shopKeeperRepository.findById(id)
+			        .orElseThrow(() ->
+			            new ResourceNotFoundException("Shopkeeper not found")
+			        );
+		return shopkeeper;
+	 }
        
 }
