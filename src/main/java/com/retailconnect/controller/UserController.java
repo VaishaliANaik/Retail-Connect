@@ -40,66 +40,74 @@ public class UserController {
 	
 	@PostMapping("/login")
 	public String renderLogin(
-			@RequestParam("email") String email,
+	        @RequestParam("email") String email,
 	        @RequestParam("password") String pass,
 	        HttpSession session,
-	        Model model){
-		
-		System.out.println("In render List ");
-		Optional<LoginDetails> result = userService.getUsersByEmail(email);
+	        Model model) {
 
-		if (result.isEmpty()) {
-            model.addAttribute("error", "Invalid email or password");
-            return "auth/login";
-        }
-		
-		LoginDetails user= result.get();
-		
-		if(!pass.equals(user.getPassword())) {
-			model.addAttribute("error", "Invalid email or password");
-            return "auth/login";            
-		}
-		
-		 session.setAttribute("loggedInUser", user);
-		 
-		 switch (user.getRole()) {
+	    try {
 
-         case ADMIN:
-             return "redirect:/admin/dashboard";
+	        // Authenticate user through service
+	        LoginDetails user = userService.login(email, pass);
 
-         case SHOPKEEPER:;
-        	 
-        	 LoginDetailsShopkeer shop = user.getShopKeeper();
-             if(VerificationStatus.APPROVED==shop.getStatus()) {
-            	 return "redirect:/shopkeeper/home";
-             }
-             if(VerificationStatus.PENDING==shop.getStatus()) {
-            	 model.addAttribute("error", "Status Is Pending");
-             } else{
-            	 model.addAttribute("error", "Status Is Rejected");
-             }
-             return "auth/login";
+	        // Check role
+	        switch (user.getRole()) {
 
-         case CUSTOMER:
-             return "redirect:/customer/home";
+	            case ADMIN:
+	                session.setAttribute("loggedInUser", user);
+	                return "redirect:/admin/dashboard";
 
-         default:
-             model.addAttribute("error", "Invalid user role");
-             return "auth/login";
-        }
-		 
-	}
+	            case SHOPKEEPER:
+
+	                LoginDetailsShopkeer shop = user.getShopKeeper();
+
+	                if (shop == null) {
+	                    model.addAttribute("error",
+	                            "Shopkeeper details not found");
+	                    return "auth/login";
+	                }
+
+	                if (shop.getStatus() == VerificationStatus.APPROVED) {
+
+	                    session.setAttribute("loggedInUser", user);
+	                    return "redirect:/shopkeeper/home";
+	                }
+
+	                if (shop.getStatus() == VerificationStatus.PENDING) {
+	                    model.addAttribute("error",
+	                            "Your account is waiting for admin approval");
+	                } else {
+	                    model.addAttribute("error",
+	                            "Your shopkeeper registration was rejected");
+	                }
+
+	                return "auth/login";
+
+	            case CUSTOMER:
+	                session.setAttribute("loggedInUser", user);
+	                return "redirect:/customer/home";
+
+	            default:
+	                model.addAttribute("error", "Invalid user role");
+	                return "auth/login";
+	        }
+
+	    } catch (RuntimeException ex) {
+
+	        model.addAttribute("error", ex.getMessage());
+	        return "auth/login";
+	    }
+	}	
 	
 	
-	
-	@GetMapping("/register")
+	@GetMapping("/customer/register")
 	public String renderRegisterPage(Model map) {
 		System.out.println("In render List "+map);    
 		map.addAttribute("server_time", LocalTime.now());
 		return "auth/register"; 
 	}
 	
-	@PostMapping("/register")
+	@PostMapping("/customer/register")
 	public String renderRegister(
 			    @RequestParam String fullName,
 		        @RequestParam String email,

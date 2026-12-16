@@ -19,16 +19,23 @@
 			<nav>
 				<a class="nav-link active" th:href="@{/admin/dashboard}">Dashboard</a>
 				<a class="nav-link" th:href="@{/admin/users}">All Users</a> <a
-					class="nav-link" th:href="@{/admin/shopkeepers/pending}">Pending Shopkeepers</a> 
-					<a class="nav-link" th:href="@{/admin/users/active}">Active Users</a> 
-					<a class="nav-link" th:href="@{/admin/users/inactive}">Inactive Users</a> 
-					<a class="nav-link" th:href="@{/admin/create}">Create New Admin </a>
+					class="nav-link" th:href="@{/admin/shopkeepers/pending}">Pending
+					Shopkeepers</a> <a class="nav-link" th:href="@{/admin/users/active}">Active
+					Users</a> <a class="nav-link" th:href="@{/admin/users/inactive}">Inactive
+					Users</a> <a class="nav-link" th:href="@{/admin/create}">Create New
+					Admin </a>
 			</nav>
 
 			<a class="nav-link logout" th:href="@{/logout}">Logout</a>
 		</aside>
 
 		<main class="main-content">
+
+			<div class="error-container" th:if="${error}">
+
+				<p class="error-message" th:text="${error}"></p>
+
+			</div>
 
 			<div th:if="${successMessage}" class="success-message"
 				th:text="${successMessage}"></div>

@@ -9,6 +9,9 @@
 
 <div class="auth-container">
     <div class="auth-card">
+        <div class="error-container" th:if="${errorMessage}">
+			<p class="error-message" th:text="${errorMessage}"></p>
+		</div>
         <h1>Register Your Shop</h1>
         <p class="subtitle">Start selling with RetailConnect</p>
 

@@ -13,6 +13,11 @@ public interface UserService {
 
 	
 	public Optional<LoginDetails> getUsersByEmail(String email);
+	LoginDetails login(String email, String password);
+	
+	
+	
+	
 	
 	public void registerCustomer(
 			String fullName,
@@ -22,7 +27,7 @@ public interface UserService {
             Role role
             );
 	
-	public void saveShopKeeperUser(LoginDetails user, LoginDetailsShopkeer shop);
+//	public void saveShopKeeperUser(LoginDetails user, LoginDetailsShopkeer shop);
 	
 	public void registerShopkeeper(
 			String fullName,

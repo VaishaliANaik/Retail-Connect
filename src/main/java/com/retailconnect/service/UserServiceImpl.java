@@ -17,6 +17,7 @@ import com.retailconnect.entity.LoginDetails;
 import com.retailconnect.entity.LoginDetailsShopkeer;
 import com.retailconnect.enums.Role;
 import com.retailconnect.enums.VerificationStatus;
+import com.retailconnect.exception.DuplicateResourceException;
 import com.retailconnect.repository.ShopKeeperRepository;
 import com.retailconnect.repository.UserRepository;
 
@@ -38,7 +39,27 @@ public class UserServiceImpl implements UserService {
  	public Optional<LoginDetails> getUsersByEmail(String email) {
  		
  		return userRepository.findByEmail(email);
-     }     
+     }    
+     
+     
+     @Override
+     public LoginDetails login(String email, String password) {
+
+         LoginDetails user = userRepository.findByEmail(email)
+                 .orElseThrow(() ->
+                     new RuntimeException("Invalid email or password")
+                 );
+
+         if (!password.equals(user.getPassword())) {
+             throw new RuntimeException("Invalid email or password");
+         }
+
+         if (!user.isActive()) {
+             throw new RuntimeException("Your account is inactive");
+         }
+
+         return user;
+     }
      
      
      @Override
@@ -50,6 +71,12 @@ public class UserServiceImpl implements UserService {
              String password,
              Role role
              ){ 
+    	 
+    	 if(userRepository.findByEmail(email).isPresent()) {
+			 throw new DuplicateResourceException(
+				        "Email already registered: " + email
+				    );
+		 }
     	 
     	 LoginDetails user = new LoginDetails();
  		
@@ -65,15 +92,15 @@ public class UserServiceImpl implements UserService {
      }
      
      
-     @Override
-     @Transactional()
-     public void saveShopKeeperUser(LoginDetails user, LoginDetailsShopkeer shop) {  	 
-    	 LoginDetails savedUser = userRepository.save(user);
-
-    	 shop.setUser(savedUser);
-    	 shopKeeperRepository.save(shop);
-  	 
-     }
+//     @Override
+//     @Transactional()
+//     public void saveShopKeeperUser(LoginDetails user, LoginDetailsShopkeer shop) {  	 
+//    	 LoginDetails savedUser = userRepository.save(user);
+//
+//    	 shop.setUser(savedUser);
+//    	 shopKeeperRepository.save(shop);
+//  	 
+//     }
 
 	 @Override
 	 @Transactional()
@@ -86,6 +113,12 @@ public class UserServiceImpl implements UserService {
 			 String shopName,
 		   	MultipartFile shopImage) throws IOException {
 		
+		 if(userRepository.findByEmail(email).isPresent()) {
+			 throw new DuplicateResourceException(
+				        "Email already registered: " + email
+				    );
+		 }
+		 
 		 LoginDetails user = new LoginDetails();
 
 	        user.setFullName(fullName);
@@ -117,7 +150,7 @@ public class UserServiceImpl implements UserService {
             
 	        shop.setShopName(shopName);
 	        shop.setUser(savedUser);
-	        shop.setVerifiedAt(LocalDateTime.now());
+	        shop.setVerifiedAt(null);
 	        shop.setStatus(VerificationStatus.PENDING);
 	        
 	        shop.setShopImageUrl("/uploads/"+ fileName);

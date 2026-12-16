@@ -11,6 +11,7 @@ import com.retailconnect.dto.AdminUserDTO;
 import com.retailconnect.entity.LoginDetails;
 import com.retailconnect.enums.Role;
 import com.retailconnect.enums.VerificationStatus;
+import com.retailconnect.exception.DuplicateResourceException;
 import com.retailconnect.exception.ResourceNotFoundException;
 import com.retailconnect.repository.ShopKeeperRepository;
 import com.retailconnect.repository.UserRepository;
@@ -137,12 +138,18 @@ public class AdminServiceImpl implements AdminService {
 	
 	 @Override
      @Transactional()
-     public void registerCustomer(
+     public void registerAdmin(
     		 String fullName,
              String email,
              String phone,
              String password
              ){ 
+		 
+		 if(userRepository.findByEmail(email).isPresent()) {
+			 throw new DuplicateResourceException(
+				        "Email already registered: " + email
+				    );
+		 }
     	 
     	 LoginDetails user = new LoginDetails();
  		
@@ -151,8 +158,7 @@ public class AdminServiceImpl implements AdminService {
  		user.setPassword(password);
  		user.setPhone(phone);
  		user.setRole(Role.ADMIN);
- 		user.setActive(true);
-    	 
+ 		user.setActive(true);   	 
     	 
     	 userRepository.save(user);
      }

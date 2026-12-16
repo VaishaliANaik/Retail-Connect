@@ -97,8 +97,7 @@ public class AdminController {
         model.addAttribute("adminDTO", new LoginDetails());
 
         return "admin/create-admin";
-    }
-    
+    }    
     
     @PostMapping("/create")
     public String createAdmin(
@@ -108,7 +107,7 @@ public class AdminController {
 	        @RequestParam String password,
 	        RedirectAttributes redirectAttributes) {
 
-    	adminService.registerCustomer(
+    	adminService.registerAdmin(
               fullName, email, phone, password
            );
     			

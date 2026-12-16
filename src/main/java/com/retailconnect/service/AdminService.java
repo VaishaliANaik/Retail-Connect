@@ -24,7 +24,7 @@ public interface AdminService {
     public void activateUser(Long id);
     
     
-    public void registerCustomer(
+    public void registerAdmin(
 			String fullName,
             String email,
             String phone,
